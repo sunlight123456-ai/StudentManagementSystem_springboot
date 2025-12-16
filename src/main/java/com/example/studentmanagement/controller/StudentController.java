@@ -59,7 +59,6 @@ public class StudentController {
             Student updatedStudent = studentService.updateStudent(id,studentDetails);
             return ApiResponse.success(updatedStudent,"更新学生信息成功");
 
-
     }
     //删除学生
     @DeleteMapping("/{id}")

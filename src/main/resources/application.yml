@@ -6,6 +6,19 @@ spring:
     url: jdbc:mysql://localhost:3306/student_management
     username: root
     password: 123456
+  data:
+    radis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
 
   jpa:
     hibernate:
@@ -15,6 +28,28 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  cache:
+    redis:
+      time-to-live: 1800
+      use-key-prefix: true
+      key-prefix: "student:"
+      cache-null-values: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,caches
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+    caches:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        binding:
+          enabled: true
 
 server:
   port: 8083
